@@ -1,0 +1,54 @@
+{% extends "pantry/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Dashboard</h1>
+<p class="page-subtitle">Welcome back, {{ request.user.username }} 👋</p>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h2>{{ total }}</h2>
+        <p>Total Items</p>
+    </div>
+    <div class="stat-card warning">
+        <h2>{{ expiring }}</h2>
+        <p>Expiring Soon</p>
+    </div>
+    <div class="stat-card success">
+        <h2>{{ fresh }}</h2>
+        <p>Fresh Items</p>
+    </div>
+</div>
+
+<a href="{% url 'add_item' %}" class="btn-add">➕ Add Food Item</a>
+
+<div class="items-list">
+{% for item in items %}
+    <div class="card">
+        <div>
+            <strong>{{ item.name }}</strong><br>
+            Qty: {{ item.quantity }}<br>
+            Expiry: {{ item.expiry_date }}
+        </div>
+
+        <div>
+            {% if item.is_expired %}
+                <span class="badge badge-expired">Expired</span>
+            {% elif item.is_expiring_soon %}
+                <span class="badge badge-soon">Expiring Soon</span>
+            {% else %}
+                <span class="badge badge-safe">Safe</span>
+            {% endif %}
+
+            <a href="{% url 'edit_item' item.id %}" class="btn btn-edit">Edit</a>
+            <a href="{% url 'delete_item' item.id %}" class="btn btn-delete">Delete</a>
+        </div>
+    </div>
+{% empty %}
+    <p>No food items yet.</p>
+{% endfor %}
+</div>
+
+{% endblock %}

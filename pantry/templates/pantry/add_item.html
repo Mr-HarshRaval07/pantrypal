@@ -1,0 +1,20 @@
+{% extends "pantry/base.html" %}
+{% block title %}Add Item{% endblock %}
+
+{% block content %}
+<h2>Add Food Item</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Item Name</label>
+    <input type="text" name="name" required>
+
+    <label>Quantity</label>
+    <input type="number" name="quantity" required>
+
+    <label>Expiry Date</label>
+    <input type="date" name="expiry_date" required>
+
+    <button type="submit">Add Item</button>
+</form>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Notifications</h1>
+
+{% if expiring_items %}
+  {% for item in expiring_items %}
+    <div class="card">
+        <strong>{{ item.name }}</strong><br>
+        Expires on {{ item.expiry_date }}
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No urgent alerts 🎉</p>
+{% endif %}
+
+{% endblock %}
